@@ -1,0 +1,1 @@
+{"action": "SAMPLE_OK", "frame": 20, "ready_us": 10460, "explanation": "统计无异常且无超时回执，取 ready_us 最大帧20作为样本，当前节拍正常。"}

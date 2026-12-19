@@ -1,0 +1,10 @@
+{
+  "action": "SAMPLE_OK",
+  "frame": 20,
+  "ready_us": 10460,
+  "missing": [],
+  "duplicates": [],
+  "malformed": [],
+  "read_errors": [],
+  "late": []
+}

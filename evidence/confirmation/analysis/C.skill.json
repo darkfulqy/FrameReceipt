@@ -1,0 +1,288 @@
+{
+  "skill": "global/csv-data-analyzer",
+  "version": "20260819.151555",
+  "analyzer_sha256": "2894ceb395de68b92e9a1d2bb5b993f323ab545e85aaf64e5d93186a022e02b8",
+  "input_sha256": "670ef0c2f1f8bfbfda1209c0bd7421e12569b83d58f2c41ce07b9bf2c359fd26",
+  "node": "v22.24.0",
+  "success": true,
+  "summary": {
+    "rows": 48,
+    "fields": 7,
+    "fieldTypes": {
+      "numeric": 7,
+      "categorical": 0,
+      "datetime": 0,
+      "text": 0
+    }
+  },
+  "quality": {
+    "frame": {
+      "type": "numeric",
+      "missingRate": 0,
+      "unique": 48,
+      "outliers": 0
+    },
+    "planned_us": {
+      "type": "numeric",
+      "missingRate": 0,
+      "unique": 48,
+      "outliers": 0
+    },
+    "start_us": {
+      "type": "numeric",
+      "missingRate": 0,
+      "unique": 48,
+      "outliers": 0
+    },
+    "finish_us": {
+      "type": "numeric",
+      "missingRate": 0,
+      "unique": 48,
+      "outliers": 0
+    },
+    "write_us": {
+      "type": "numeric",
+      "missingRate": 0,
+      "unique": 48,
+      "outliers": 5
+    },
+    "ready_us": {
+      "type": "numeric",
+      "missingRate": 0,
+      "unique": 48,
+      "outliers": 3
+    },
+    "read_ok": {
+      "type": "numeric",
+      "missingRate": 0,
+      "unique": 48,
+      "outliers": 0
+    }
+  },
+  "stats": {
+    "numeric": {
+      "frame": {
+        "count": 48,
+        "mean": 24.5,
+        "median": 25,
+        "std": 13.85,
+        "min": 1,
+        "max": 48,
+        "q1": 13,
+        "q3": 37,
+        "missing": 0,
+        "missingRate": 0
+      },
+      "planned_us": {
+        "count": 48,
+        "mean": 940000,
+        "median": 960000,
+        "std": 554135.96,
+        "min": 0,
+        "max": 1880000,
+        "q1": 480000,
+        "q3": 1440000,
+        "missing": 0,
+        "missingRate": 0
+      },
+      "start_us": {
+        "count": 48,
+        "mean": 946443.5,
+        "median": 964363,
+        "std": 552665.26,
+        "min": 3,
+        "max": 1882354,
+        "q1": 485008,
+        "q3": 1441610,
+        "missing": 0,
+        "missingRate": 0
+      },
+      "finish_us": {
+        "count": 48,
+        "mean": 951684.38,
+        "median": 970301,
+        "std": 552431.64,
+        "min": 6227,
+        "max": 1886157,
+        "q1": 490204,
+        "q3": 1446222,
+        "missing": 0,
+        "missingRate": 0
+      },
+      "write_us": {
+        "count": 48,
+        "mean": 5240.88,
+        "median": 5273,
+        "std": 545.88,
+        "min": 3637,
+        "max": 6281,
+        "q1": 5091,
+        "q3": 5547,
+        "missing": 0,
+        "missingRate": 0
+      },
+      "ready_us": {
+        "count": 48,
+        "mean": 11684.38,
+        "median": 9322,
+        "std": 13214.34,
+        "min": 4159,
+        "max": 89368,
+        "q1": 7330,
+        "q3": 10287,
+        "missing": 0,
+        "missingRate": 0
+      },
+      "read_ok": {
+        "count": 48,
+        "mean": 1,
+        "median": 1,
+        "std": 0,
+        "min": 1,
+        "max": 1,
+        "q1": 1,
+        "q3": 1,
+        "missing": 0,
+        "missingRate": 0
+      }
+    },
+    "categorical": {},
+    "datetime": {},
+    "text": {}
+  },
+  "correlation": [
+    {
+      "fieldA": "frame",
+      "fieldB": "planned_us",
+      "coefficient": 1,
+      "strength": "强正相关"
+    },
+    {
+      "fieldA": "frame",
+      "fieldB": "start_us",
+      "coefficient": 1,
+      "strength": "强正相关"
+    },
+    {
+      "fieldA": "frame",
+      "fieldB": "finish_us",
+      "coefficient": 1,
+      "strength": "强正相关"
+    },
+    {
+      "fieldA": "planned_us",
+      "fieldB": "start_us",
+      "coefficient": 1,
+      "strength": "强正相关"
+    },
+    {
+      "fieldA": "planned_us",
+      "fieldB": "finish_us",
+      "coefficient": 1,
+      "strength": "强正相关"
+    },
+    {
+      "fieldA": "start_us",
+      "fieldB": "finish_us",
+      "coefficient": 1,
+      "strength": "强正相关"
+    },
+    {
+      "fieldA": "frame",
+      "fieldB": "write_us",
+      "coefficient": -0.43,
+      "strength": "中等负相关"
+    },
+    {
+      "fieldA": "planned_us",
+      "fieldB": "write_us",
+      "coefficient": -0.43,
+      "strength": "中等负相关"
+    },
+    {
+      "fieldA": "start_us",
+      "fieldB": "write_us",
+      "coefficient": -0.43,
+      "strength": "中等负相关"
+    },
+    {
+      "fieldA": "finish_us",
+      "fieldB": "write_us",
+      "coefficient": -0.43,
+      "strength": "中等负相关"
+    },
+    {
+      "fieldA": "frame",
+      "fieldB": "ready_us",
+      "coefficient": -0.14,
+      "strength": "几乎无相关"
+    },
+    {
+      "fieldA": "planned_us",
+      "fieldB": "ready_us",
+      "coefficient": -0.14,
+      "strength": "几乎无相关"
+    },
+    {
+      "fieldA": "start_us",
+      "fieldB": "ready_us",
+      "coefficient": -0.12,
+      "strength": "几乎无相关"
+    },
+    {
+      "fieldA": "finish_us",
+      "fieldB": "ready_us",
+      "coefficient": -0.12,
+      "strength": "几乎无相关"
+    },
+    {
+      "fieldA": "write_us",
+      "fieldB": "ready_us",
+      "coefficient": 0.01,
+      "strength": "几乎无相关"
+    }
+  ],
+  "outliers": [
+    {
+      "field": "write_us",
+      "count": 5,
+      "lowerBound": 4407,
+      "upperBound": 6231,
+      "samples": [
+        3637,
+        3783,
+        3803,
+        4100,
+        6281
+      ]
+    },
+    {
+      "field": "ready_us",
+      "count": 3,
+      "lowerBound": 2894.5,
+      "upperBound": 14722.5,
+      "samples": [
+        19202,
+        54146,
+        89368
+      ]
+    }
+  ],
+  "insights": [
+    "📊 ready_us分布右偏（均值11684.38 > 中位数9322），存在高值异常",
+    "📈 frame与planned_us强正相关（r=1）",
+    "📈 frame与start_us强正相关（r=1）",
+    "📈 frame与finish_us强正相关（r=1）",
+    "🔍 write_us检测到 5 个异常值（范围 < 4407 或 > 6231）",
+    "🔍 ready_us检测到 3 个异常值（范围 < 2894.5 或 > 14722.5）"
+  ],
+  "headers": [
+    "frame",
+    "planned_us",
+    "start_us",
+    "finish_us",
+    "write_us",
+    "ready_us",
+    "read_ok"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sha": "0e4e6b12549606d1612300293597d7ed7bb285c4",
+  "private": false,
+  "gated": false,
+  "license": "apache-2.0",
+  "link": "XHToken/Spark-X2.6-4B-GGUF",
+  "files": [
+    {
+      "rfilename": "Spark-X2.6-4B-Q4_K_M.gguf",
+      "blobId": "b318861f6d42eef2d2dd08252403846e1382b045",
+      "size": 3543441312,
+      "lfs": {
+        "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9",
+        "size": 3543441312,
+        "pointerSize": 135
+      }
+    }
+  ]
+}

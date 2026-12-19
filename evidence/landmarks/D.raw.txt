@@ -1,0 +1,6 @@
+{
+  "action": "REPEAT",
+  "frame": 17,
+  "ready_us": null,
+  "explanation": "存在缺失帧17，需重新采样以补全统计。"
+}

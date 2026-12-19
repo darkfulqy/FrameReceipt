@@ -1,0 +1,102 @@
+[
+  {
+    "case": "A",
+    "latency_ms": 1910.87,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 1262,
+      "total_tokens": 1326,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "match": {
+      "action": false,
+      "frame": false,
+      "ready_us": false
+    },
+    "verified": false,
+    "input_sha256": "85917f2d74e84aa8a7bbcb0945d221eda4daf23977cef97b01b404645493ff97"
+  },
+  {
+    "case": "B",
+    "latency_ms": 1524.22,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 1295,
+      "total_tokens": 1359,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "match": {
+      "action": true,
+      "frame": false,
+      "ready_us": false
+    },
+    "verified": false,
+    "input_sha256": "8e7cdbe73b8cb318812f46e831bec19781631fa0a468b71371ebb210b0a37aba"
+  },
+  {
+    "case": "C",
+    "latency_ms": 1528.91,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 65,
+      "prompt_tokens": 1263,
+      "total_tokens": 1328,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "match": {
+      "action": false,
+      "frame": true,
+      "ready_us": true
+    },
+    "verified": false,
+    "input_sha256": "99c01e0d563d1521a6840568f465026ebafd51ddd4f63c1493e2be4b35356652"
+  },
+  {
+    "case": "D",
+    "latency_ms": 1393.65,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 58,
+      "prompt_tokens": 1237,
+      "total_tokens": 1295,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "match": {
+      "action": false,
+      "frame": false,
+      "ready_us": false
+    },
+    "verified": false,
+    "input_sha256": "e698c08024bb87a844c52e1c5501dd442435be6fa5e27778b770032abba013ba"
+  },
+  {
+    "case": "E",
+    "latency_ms": 1367.26,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 54,
+      "prompt_tokens": 1262,
+      "total_tokens": 1316,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "match": {
+      "action": true,
+      "frame": true,
+      "ready_us": true
+    },
+    "verified": true,
+    "input_sha256": "e3d1f1fecba0010801f1c8a98b3f877366514ac08a4d8de4e2fa5e35f23fd12a"
+  }
+]

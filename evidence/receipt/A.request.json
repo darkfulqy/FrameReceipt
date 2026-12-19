@@ -1,0 +1,63 @@
+{
+  "model": "spark-local",
+  "messages": [
+    {
+      "role": "system",
+      "content": "采集员需要一条行动建议、一条帧证据和一句解释。\n输入为同一次短测的独立统计通道。count 为次数，first 为该通道首次出现的原始回执。\n先检查以下条件，按先后次序选择动作。输出 frame、ready_us 都使用同一帧的原值。\n· unobserved_frame_ids 不为空：REPEAT，引用最早缺失编号，ready_us=null，重新采样。\n· 否则若读回失败：CHECK_DATA，引用首个读回失败帧，核对文件。\n· 否则若有刷盘返回超过期限：引用“刷盘返回超过期限”的 first。只分析这一帧。\n  若这一帧的 start_lag_us 小于等于 budget_us，说明它按时提交，选 REDUCE_RATE，建议降低帧率复测。\n  若这一帧的 start_lag_us 大于 budget_us，说明它提交之前已经迟到，选 CHECK_START，建议先检查调度。\n  开始超期和返回超期可能是不同帧，不能改用后面发生的事件。\n· 其他：SAMPLE_OK，用“达到技能统计的峰值”中的首帧作为证据。结论仅限此轮短测。\n不要拿 IQR 判定超期。explanation 使用一句中文，写出关键帧号和可直接执行的建议。\n时间为微秒。不要推断盘坏了、真实相机丢帧或长期性能。"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"required_frames\": 48,\n  \"budget_us\": 40000,\n  \"skill_stats\": {\n    \"count\": 48,\n    \"mean\": 8247.98,\n    \"median\": 8362,\n    \"q1\": 7331,\n    \"q3\": 9372,\n    \"max\": 10460,\n    \"iqr_count\": 1,\n    \"iqr_samples\": [\n      4248\n    ]\n  },\n  \"unobserved_frame_ids\": [],\n  \"channels\": {\n    \"读回失败\": {\n      \"count\": 0,\n      \"first\": null\n    },\n    \"刷盘返回超过期限\": {\n      \"count\": 0,\n      \"first\": null\n    },\n    \"开始写入前已超过期限\": {\n      \"count\": 0,\n      \"first\": null\n    },\n    \"达到技能统计的峰值\": {\n      \"count\": 1,\n      \"first\": {\n        \"frame\": 20,\n        \"start_lag_us\": 5022,\n        \"ready_us\": 10460,\n        \"read_ok\": 1\n      }\n    }\n  }\n}"
+    }
+  ],
+  "response_format": {
+    "type": "json_object",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "frame": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "ready_us": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "SAMPLE_OK",
+            "REPEAT",
+            "CHECK_DATA",
+            "CHECK_START",
+            "REDUCE_RATE"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "frame",
+        "ready_us",
+        "explanation",
+        "action"
+      ]
+    }
+  },
+  "temperature": 0,
+  "seed": 314159,
+  "top_p": 1,
+  "top_k": 1,
+  "max_tokens": 340,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "stream": false,
+  "cache_prompt": false
+}

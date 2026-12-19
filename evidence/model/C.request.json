@@ -1,0 +1,63 @@
+{
+  "model": "spark-local",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是离线采集台的记录员。实验员想知道本次短测能否跟上逐帧写盘节拍，\n如果不行，先查采集调度、文件完整性还是写入频率。请阅读 CSV 回执及 SkillHub 的统计，\n选择一个下一步动作、一条决定性的帧号和该帧的 ready_us 原值。用一句简短中文解释证据和建议。\n只返回符合给定格式的 JSON。不得据此推断设备损坏、真实相机丢帧或未来的持续性能。\n\n每组应有连续的 1 至 48 号。budget_us 是每帧预算，单位微秒。\nstart_lag_us 是从计划时点到开始写入的时长；ready_us 是从计划时点到刷盘返回的总时长。\nread_ok=1 表示读回一致，0 表示异常。统计离群不等于超时，也不能只看平均值。\n严格按以下优先顺序，只取第一个适用的规则：\n1. 序号有缺失，选 REPEAT，frame 填第一个缺失编号，ready_us 填 null，不判定硬件快慢。\n2. 有 read_ok=0，选 CHECK_DATA，填第一条读回异常，建议核对文件。\n3. 逐行找第一条 ready_us 严格大于 budget_us 的回执，以这一行为证据，不要换成最慢的一行。\n   若这一行 start_lag_us 也大于预算，选 CHECK_START，写入前已经迟到。\n   否则选 REDUCE_RATE，写入和刷盘返回时越过期限，建议降频复测。\n4. 前三项都不存在才选 SAMPLE_OK。此时引用 ready_us 最大的一行，若并列用最早的帧。\n所有数字只能从输入中选取。解释用中文，限制在 80 个汉字左右。"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"required_frames\": 48,\n  \"budget_us\": 40000,\n  \"skill_stats\": {\n    \"count\": 48,\n    \"mean\": 9900.27,\n    \"median\": 7773,\n    \"q1\": 5795,\n    \"q3\": 8827,\n    \"max\": 83783,\n    \"iqr_count\": 2,\n    \"iqr_samples\": [\n      48837,\n      83783\n    ]\n  },\n  \"receipts\": \"frame,start_lag_us,ready_us,read_ok\\n1,2,3805,1\\n2,192,3747,1\\n3,39,3766,1\\n4,5024,8773,1\\n5,1358,5640,1\\n6,335,4757,1\\n7,3554,7781,1\\n8,4581,8000,1\\n9,3343,7700,1\\n10,4531,9824,1\\n11,1115,5683,1\\n12,1938,7773,1\\n13,5013,9768,1\\n14,1985,7811,1\\n15,4887,9722,1\\n16,3464,7259,1\\n17,78879,83783,1\\n18,43803,48837,1\\n19,8853,12662,1\\n20,2350,6696,1\\n21,5026,8893,1\\n22,1628,5663,1\\n23,2513,6715,1\\n24,4964,10803,1\\n25,1366,5706,1\\n26,2177,6754,1\\n27,850,5858,1\\n28,3738,7672,1\\n29,92,5894,1\\n30,4382,8692,1\\n31,4130,9774,1\\n32,800,5755,1\\n33,3298,8785,1\\n34,57,4698,1\\n35,300,5753,1\\n36,5029,9783,1\\n37,3349,8827,1\\n38,3782,8694,1\\n39,655,5795,1\\n40,1742,5680,1\\n41,4137,8759,1\\n42,3039,7770,1\\n43,3298,8874,1\\n44,2346,6675,1\\n45,3585,8765,1\\n46,4134,7928,1\\n47,3791,7709,1\\n48,4684,8752,1\"\n}"
+    }
+  ],
+  "response_format": {
+    "type": "json_object",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "SAMPLE_OK",
+            "REPEAT",
+            "CHECK_DATA",
+            "CHECK_START",
+            "REDUCE_RATE"
+          ]
+        },
+        "frame": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "ready_us": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 140
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "frame",
+        "ready_us",
+        "explanation"
+      ]
+    }
+  },
+  "temperature": 0,
+  "seed": 314159,
+  "top_p": 1,
+  "top_k": 1,
+  "max_tokens": 340,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "stream": false,
+  "cache_prompt": false
+}

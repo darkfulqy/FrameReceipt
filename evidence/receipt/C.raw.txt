@@ -1,0 +1,6 @@
+{
+  "frame": 17,
+  "ready_us": 83783,
+  "explanation": "刷盘返回超过期限的首帧为17号帧，其start_lag_us为78879大于预算40000，建议先检查调度。",
+  "action": "CHECK_START"
+}

@@ -1,0 +1,12 @@
+{
+  "action": "CHECK_DATA",
+  "frame": 23,
+  "ready_us": 11094,
+  "missing": [],
+  "duplicates": [],
+  "malformed": [],
+  "read_errors": [
+    23
+  ],
+  "late": []
+}

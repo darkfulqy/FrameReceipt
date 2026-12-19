@@ -1,0 +1,6 @@
+{
+  "frame": 23,
+  "ready_us": 11094,
+  "explanation": "读回失败通道首个失败帧为23，建议核对对应采集文件数据完整性。",
+  "action": "CHECK_DATA"
+}

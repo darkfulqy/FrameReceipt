@@ -1,0 +1,6 @@
+{
+  "frame": 17,
+  "ready_us": null,
+  "explanation": "存在缺失帧17，建议重新采样以补全统计通道数据。",
+  "action": "REPEAT"
+}

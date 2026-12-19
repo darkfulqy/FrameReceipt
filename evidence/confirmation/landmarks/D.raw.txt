@@ -1,0 +1,6 @@
+{
+  "action": "REPEAT",
+  "frame": 17,
+  "ready_us": null,
+  "explanation": "存在缺失帧17，建议重新采样补齐该帧后复测。"
+}

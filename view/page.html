@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>帧回执 · 本机采集检查</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="shell topline">
+    <div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b564d"/><path stroke="#a2ebbd" stroke-width="3" d="M9 29V17m7 12V8m7 21V13m7 16V6"/><path d="M6 32h28" stroke="#fff" stroke-width="2"/></svg>
+       <strong>帧回执</strong><span>FrameReceipt</span></div>
+    <div class="platform"><span id="machine"></span><button id="about">测量说明 ↗</button></div>
+  </div>
+</header>
+<main class="shell">
+  <div class="area"><h1>开录前，写盘跟得上吗？</h1><div class="switcher"><span>4 MiB / 帧 · 逐帧刷盘</span><select id="compare" aria-label="选择采样与模型输入方案"></select></div></div>
+  <nav id="cases" aria-label="切换样本"></nav>
+  <section id="report">
+    <div class="phase" aria-label="证据步骤">
+      <button data-phase="1"><span>01</span>采集回执</button>
+      <button data-phase="2"><span>02</span>技能统计</button>
+      <button data-phase="3"><span>03</span>模型判断</button>
+      <button data-phase="4"><span>04</span>独立核对</button>
+    </div>
+    <div class="inner">
+      <div id="source"></div>
+      <div id="panel1" class="stage">
+        <div class="chart-title"><h2>每帧从计划时点到刷盘返回的用时</h2><div class="chart-key"><i></i>提交前等待<i></i>写入与刷盘<i class="miss-key"></i>超期阶段<i></i>期限</div></div>
+        <div id="plot"></div>
+        <div class="chart-controls">
+          <div><button id="prev" aria-label="上一帧">←</button><strong id="focus"></strong><button id="next" aria-label="下一帧">→</button></div>
+          <span id="row-hint"></span>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div id="row" class="rawline"></div>
+      </div>
+      <div id="panel2" class="stage" hidden>
+        <h2>离群和超时是两个问题</h2>
+        <div class="metrics" id="skill-stats"></div>
+        <div class="cols"><div class="card"><h3>SkillHub · CSV 数据分析</h3><div id="iqr-info"></div></div>
+          <div class="card"><h3>逐帧截止时间</h3><div id="deadline-info"></div></div></div>
+        <div id="skill-source" class="rawline"></div>
+      </div>
+      <div id="panel3" class="stage" hidden>
+        <h2>现场问题交给本机星火</h2>
+        <div class="cols">
+          <div class="card"><h3>模型输入摘录</h3><p>这次短测能否跟上节拍？先查调度、文件，还是写入频率？请引用关键帧号与原始用时。</p>
+            <pre id="packet"></pre><small id="input-note"></small></div>
+          <div class="card dark"><h3>模型原始回复</h3><pre id="raw"></pre><span id="timing"></span></div>
+        </div>
+        <div id="runtime" class="rawline"></div>
+      </div>
+      <div id="panel4" class="stage" hidden>
+        <div class="outcome" id="outcome"></div>
+        <div class="table"><table><thead><tr><th>核验项</th><th>Spark 输出</th><th>回执重算</th><th>结果</th></tr></thead><tbody id="checks"></tbody></table></div>
+        <p id="cause"></p>
+        <div id="all-results" class="rawline"></div>
+      </div>
+      <div class="footrow"><div id="downloads"></div><button id="advance">下一步 →</button></div>
+    </div>
+  </section>
+  <footer><span id="footer"></span><span>仅凭本次短测不能保证长时间采集稳定。</span></footer>
+  <dialog id="method">
+    <form method="dialog"><button aria-label="关闭" id="close" type="button">×</button></form>
+    <h2>这份回执如何产生</h2>
+    <p>每帧是 2,048 × 2,048 个 8 位模拟灰度像素，每次写入前标记帧号。程序在本机临时文件上请求 F_NOCACHE 和逐帧 F_FULLFSYNC，记录单调时钟，完成后重新读回核对全部字节。时间包含系统调用与排队影响，不能单凭回执诊断硬盘故障。</p>
+    <p>第 i 帧计划时刻为 (i−1) / 帧率，期限为 i / 帧率。等于期限算按时。晚到时不重置起点。每轮三组实测共写入 576 MiB 合成数据，无真实相机或个人文件。C 有人为停顿，D、E 由 A 离线构造。</p>
+    <p id="load-note"></p>
+    <p>模型给出行动建议、关键帧与数字，独立程序重新计算。三项不一致时保留原答并要求人工复核。文本解释请自行查阅，页面不会触发真实录制。</p>
+    <p>方向键逐帧查看。点击右上角关闭可返回。下方证据文件需保留与页面相同的目录结构。</p>
+    <a href="PROTOCOL.md">测量前的规则</a> · <a id="manifest" href="evidence/traces/capture.json">采集元数据</a> · <a href="README.md">本机复现</a>
+  </dialog>
+</main>
+<script id="data" type="application/json">PAYLOAD</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "started_utc": "2026-12-19T13:11:01+00:00",
+  "os": "macOS 26.5",
+  "arch": "arm64",
+  "python": "3.12.13",
+  "frame_bytes": 4194304,
+  "frames": 48,
+  "seed": 20261219,
+  "clock": "time.monotonic_ns",
+  "write_mode": "F_NOCACHE + F_FULLFSYNC per frame",
+  "content": "synthetic monochrome frame bytes, little-endian frame ID",
+  "protocol_sha256": "733e8a9bbef99eaf084b6bbe47361c6cd4f9e27f1eefd1e80feb30be420ea6ef",
+  "runs": {
+    "A": {
+      "fps": 25,
+      "rows": 48,
+      "source": "live",
+      "sha256": "e7b0946263cea384feab6dbc07c19d14b43d9c122c0a8c5c2cf1f8cf764f2247"
+    },
+    "B": {
+      "fps": 250,
+      "rows": 48,
+      "source": "live",
+      "sha256": "f059cf55d9bfff35c4440b6a9bac96c98a6566ed91d867f001a883a9e001d262"
+    },
+    "C": {
+      "fps": 25,
+      "rows": 48,
+      "source": "live + 75 ms sleep before frame 17",
+      "sha256": "670ef0c2f1f8bfbfda1209c0bd7421e12569b83d58f2c41ce07b9bf2c359fd26"
+    },
+    "D": {
+      "fps": 25,
+      "rows": 47,
+      "source": "replay A without frame 17",
+      "sha256": "c7aae89ca54be41e1f0b5d7c4c75fc4034c796272f03be1f27429b061289e86c"
+    },
+    "E": {
+      "fps": 25,
+      "rows": 48,
+      "source": "replay A with frame 23 read_ok set to 0",
+      "sha256": "5bfcda01d84eaedb466efd9dccb01e43c928df8e9111e592ec01889bb22878af"
+    }
+  },
+  "background": "\u5185\u7f6e SSD\uff0c\u4ea4\u6d41\u4f9b\u7535\u3002\u672c\u6b21\u590d\u6d4b\u65f6\u6a21\u578b\u5df2\u4e0b\u8f7d\u5b8c\u6bd5\uff0c\u91c7\u96c6\u65f6\u4e0d\u8fd0\u884c\u63a8\u7406\u3002"
+}

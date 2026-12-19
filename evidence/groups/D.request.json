@@ -1,0 +1,63 @@
+{
+  "model": "spark-local",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是现场拍摄实验的复核员。请向采集员解释本次短测能否跟上帧率，优先查哪一步，给出一条回执证据。\n输入按时间列出全部连续区间 spans。每段有同样的提交、返回、读回状态。\nfirst 是该段第一帧，peak 是该段总延迟最大的帧。budget_us 是每帧预算，单位微秒。\nstart_lag_us 从计划时刻算到写入开始，ready_us 从计划时刻算到刷盘返回，二者都从零算起。\nSkillHub 的统计用于复核峰值和样本数。离群不等同于超期。不得臆测设备故障或真实丢帧。\n\n按优先顺序判断，只选择第一条适用的规则，并从对应回执复制 frame 和 ready_us：\n1. 有“缺行”段，选 REPEAT，使用该段 first，ready_us 必须是 null。\n2. 有“读回不一致”段，选 CHECK_DATA，使用该段 first。\n3. 有“返回已超期”段，选时间最早的这种段的 first，不能用后面的更慢帧。\n   对该段，若“提交已超期”选 CHECK_START，排查提交前的调度。若“提交按时”选 REDUCE_RATE，建议先降帧率再测。\n4. 其余情况选 SAMPLE_OK，用全局最高 ready_us 对应的 peak，并列取最早一帧。结论仅适用于这次短测。\nexplanation 写一句简短中文，向采集员说明关键帧的证据和建议。不要输出思考过程。"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"required_frames\": 48,\n  \"budget_us\": 40000,\n  \"skill_stats\": {\n    \"count\": 47,\n    \"mean\": 8202.51,\n    \"median\": 8361,\n    \"q1\": 7299,\n    \"q3\": 9366,\n    \"max\": 10460,\n    \"iqr_count\": 0,\n    \"iqr_samples\": []\n  },\n  \"spans\": [\n    {\n      \"start\": 1,\n      \"end\": 16,\n      \"observation\": \"提交按时，返回按时，读回一致\",\n      \"first\": {\n        \"frame\": 1,\n        \"start_lag_us\": 4,\n        \"ready_us\": 9448\n      },\n      \"peak\": {\n        \"frame\": 2,\n        \"start_lag_us\": 5026,\n        \"ready_us\": 9486\n      }\n    },\n    {\n      \"start\": 17,\n      \"end\": 17,\n      \"observation\": \"缺行\",\n      \"first\": {\n        \"frame\": 17,\n        \"ready_us\": null\n      },\n      \"peak\": {\n        \"frame\": 17,\n        \"ready_us\": null\n      }\n    },\n    {\n      \"start\": 18,\n      \"end\": 48,\n      \"observation\": \"提交按时，返回按时，读回一致\",\n      \"first\": {\n        \"frame\": 18,\n        \"start_lag_us\": 3031,\n        \"ready_us\": 7331\n      },\n      \"peak\": {\n        \"frame\": 20,\n        \"start_lag_us\": 5022,\n        \"ready_us\": 10460\n      }\n    }\n  ]\n}"
+    }
+  ],
+  "response_format": {
+    "type": "json_object",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "SAMPLE_OK",
+            "REPEAT",
+            "CHECK_DATA",
+            "CHECK_START",
+            "REDUCE_RATE"
+          ]
+        },
+        "frame": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "ready_us": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 140
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "frame",
+        "ready_us",
+        "explanation"
+      ]
+    }
+  },
+  "temperature": 0,
+  "seed": 314159,
+  "top_p": 1,
+  "top_k": 1,
+  "max_tokens": 340,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "stream": false,
+  "cache_prompt": false
+}

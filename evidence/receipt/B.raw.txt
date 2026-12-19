@@ -1,0 +1,6 @@
+{
+  "frame": 2,
+  "ready_us": 4777,
+  "explanation": "刷盘返回超过期限的首帧为第2帧，其start_lag_us为111微秒，小于预算4000微秒，建议降低帧率复测。",
+  "action": "REDUCE_RATE"
+}

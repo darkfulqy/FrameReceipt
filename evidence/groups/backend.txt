@@ -1,0 +1,3 @@
+0.00.224.278 I print_info: model type            = ?B
+0.00.224.278 I print_info: model params          = 4.45 B
+0.00.352.174 I load_tensors: offloaded 37/37 layers to GPU

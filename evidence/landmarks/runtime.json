@@ -1,0 +1,30 @@
+{
+  "model": "XHToken/Spark-X2.6-4B-GGUF",
+  "file": "Spark-X2.6-4B-Q4_K_M.gguf",
+  "revision": "0e4e6b12549606d1612300293597d7ed7bb285c4",
+  "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9",
+  "size": 3543441312,
+  "flags": [
+    "--offline",
+    "--no-webui",
+    "-lv",
+    "4",
+    "--ctx-size",
+    "4096",
+    "--parallel",
+    "1",
+    "--threads",
+    "6",
+    "-ngl",
+    "99",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--alias",
+    "spark-local"
+  ],
+  "transport": "127.0.0.1 only",
+  "version": "version: 0.6.0 (build 11429, commit d81235049)",
+  "load_seconds": 0.483,
+  "packet_mode": "landmarks"
+}

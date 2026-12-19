@@ -1,0 +1,2 @@
+Recorded before the physical run (UTC) 2026-12-19T12:48:18Z
+733e8a9bbef99eaf084b6bbe47361c6cd4f9e27f1eefd1e80feb30be420ea6ef  PROTOCOL.md

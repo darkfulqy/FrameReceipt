@@ -1,0 +1,6 @@
+{
+  "action": "CHECK_START",
+  "frame": 17,
+  "ready_us": 89368,
+  "explanation": "帧17的start_lag_us为83979微秒，大于预算40000微秒，提交前已迟到，建议先检查调度。"
+}

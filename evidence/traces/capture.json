@@ -1,0 +1,47 @@
+{
+  "started_utc": "2026-12-19T12:52:36+00:00",
+  "os": "macOS 26.5",
+  "arch": "arm64",
+  "python": "3.12.13",
+  "frame_bytes": 4194304,
+  "frames": 48,
+  "seed": 20261219,
+  "clock": "time.monotonic_ns",
+  "write_mode": "F_NOCACHE + F_FULLFSYNC per frame",
+  "content": "synthetic monochrome frame bytes, little-endian frame ID",
+  "protocol_sha256": "733e8a9bbef99eaf084b6bbe47361c6cd4f9e27f1eefd1e80feb30be420ea6ef",
+  "runs": {
+    "A": {
+      "fps": 25,
+      "rows": 48,
+      "source": "live",
+      "sha256": "85917f2d74e84aa8a7bbcb0945d221eda4daf23977cef97b01b404645493ff97"
+    },
+    "B": {
+      "fps": 250,
+      "rows": 48,
+      "source": "live",
+      "sha256": "8e7cdbe73b8cb318812f46e831bec19781631fa0a468b71371ebb210b0a37aba"
+    },
+    "C": {
+      "fps": 25,
+      "rows": 48,
+      "source": "live + 75 ms sleep before frame 17",
+      "sha256": "99c01e0d563d1521a6840568f465026ebafd51ddd4f63c1493e2be4b35356652"
+    },
+    "D": {
+      "fps": 25,
+      "rows": 47,
+      "source": "replay A without frame 17",
+      "sha256": "e698c08024bb87a844c52e1c5501dd442435be6fa5e27778b770032abba013ba"
+    },
+    "E": {
+      "fps": 25,
+      "rows": 48,
+      "source": "replay A with frame 23 read_ok set to 0",
+      "sha256": "e3d1f1fecba0010801f1c8a98b3f877366514ac08a4d8de4e2fa5e35f23fd12a"
+    }
+  },
+  "machine": "Apple M5 Pro · 48 GiB",
+  "background": "本机为 48 GiB 的 Apple M5 Pro，使用内置 SSD、APFS 和交流电源。采集时后台正在下载本次演示用的模型，未运行模型推理。这里只测量短时间内的回执，不推断空闲条件下的极限带宽。"
+}

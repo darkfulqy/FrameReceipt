@@ -1,0 +1,1 @@
+{"action": "CHECK_DATA", "frame": 23, "ready_us": 5341, "explanation": "第23帧读回异常，建议核对采集文件完整性，再判断采集调度与写入频率。"}

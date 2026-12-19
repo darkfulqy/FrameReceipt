@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "registry": "https://skill.xfyun.cn",
+  "namespace": "global",
+  "slug": "csv-data-analyzer",
+  "version": "20260819.151555",
+  "versionId": 28368,
+  "fingerprint": "sha256:34668c65eb6494b844f5dfc3ce81483887f927b0564d1bd19ac75a6ce516e993",
+  "files": {
+    "SKILL.md": "758e82ce60c7b146f8d8f9a503e4d256173fb89ae92823dd0567a04a7e10c8d0",
+    "examples/sample-data.csv": "8da93049c442ec5655be4cc91463f04735ac68e6ec81a4a4979b065868822bdb",
+    "scripts/analyzer.js": "2894ceb395de68b92e9a1d2bb5b993f323ab545e85aaf64e5d93186a022e02b8"
+  },
+  "source": "skillhub",
+  "agent": "custom",
+  "installedAt": "2026-12-19T12:42:39.280Z",
+  "cli": "@astron-team/skillhub@0.3.3",
+  "detail_page": "https://skill.xfyun.cn/space/global/csv-data-analyzer",
+  "entry": "scripts/analyzer.js → analyzeCSV",
+  "selected_by": "SkillHub search, data analysis",
+  "node": "22.24.0"
+}

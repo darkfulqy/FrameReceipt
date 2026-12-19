@@ -1,0 +1,4 @@
+0.00.041.151 I ggml_metal_device_init: GPU name:   MTL0 (Apple M5 Pro)
+0.00.222.624 I print_info: model params          = 4.45 B
+0.00.329.738 I load_tensors: offloaded 37/37 layers to GPU
+0.00.403.983 I srv  llama_server: model loaded

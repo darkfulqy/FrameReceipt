@@ -1,0 +1,1 @@
+{"action": "REDUCE_RATE", "frame": 14, "ready_us": 7671, "explanation": "第14帧ready_us严格超预算且start_lag未超，写入与刷盘返回越过期限，建议降频复测。"}

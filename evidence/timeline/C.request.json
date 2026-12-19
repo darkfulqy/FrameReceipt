@@ -1,0 +1,63 @@
+{
+  "model": "spark-local",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是实验室现场记录员。请用这次短测的回执回答：现在应该先做什么？哪一帧支持这个建议？\n输入 observations 内各行按帧号递增顺序列出。每一行包含一组连续的帧，首帧是该行最早的帧号。\n时间单位微秒，budget_us 为每帧预算。SkillHub 的统计离群点与超期是不同的判断。不能只看平均值。\n仅从下列流程选择一条操作，按顺序判断，跳过不满足条件的步骤：\n1. 任何一行显示缺行，选 REPEAT。填该行首帧号，ready_us 为 null，要求重新采样。\n2. 任何一行显示读回不一致，选 CHECK_DATA。填该行首帧号与首帧总用时，要求核对文件。\n3. 从最上面一行开始扫描，一遇到“返回已超期”就停。只使用这行的首帧号与首帧总用时。\n   此时忽略后续行，即使后续有更大延迟或提交已超期。只看所选这一行：\n   提交按时、返回已超期 → REDUCE_RATE，建议降帧率复测；\n   提交已超期、返回已超期 → CHECK_START，建议先查提交前的调度。\n4. 若没有上述情况，选 SAMPLE_OK。用统计中 max 对应的最慢帧号与最慢总用时，并列取最早帧。\nframe 只能填写实际帧号。ready_us 填原始总用时，不要换单位。\nexplanation 用一到两句自然中文解释证据和建议，用“第几帧”表述，不推断设备损坏、真实丢帧或长期性能。"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"required_frames\": 48,\n  \"budget_us\": 40000,\n  \"skill_stats\": {\n    \"count\": 48,\n    \"mean\": 9900.27,\n    \"median\": 7773,\n    \"q1\": 5795,\n    \"q3\": 8827,\n    \"max\": 83783,\n    \"iqr_count\": 2,\n    \"iqr_samples\": [\n      48837,\n      83783\n    ]\n  },\n  \"observations\": [\n    \"帧号 1–16 | 提交按时，返回按时，读回一致 | 首帧 1 | 首帧提交延迟 2 | 首帧总用时 3805 | 本区间最慢帧 10 | 最慢总用时 9824\",\n    \"帧号 17–18 | 提交已超期，返回已超期，读回一致 | 首帧 17 | 首帧提交延迟 78879 | 首帧总用时 83783 | 本区间最慢帧 17 | 最慢总用时 83783\",\n    \"帧号 19–48 | 提交按时，返回按时，读回一致 | 首帧 19 | 首帧提交延迟 8853 | 首帧总用时 12662 | 本区间最慢帧 19 | 最慢总用时 12662\"\n  ]\n}"
+    }
+  ],
+  "response_format": {
+    "type": "json_object",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "SAMPLE_OK",
+            "REPEAT",
+            "CHECK_DATA",
+            "CHECK_START",
+            "REDUCE_RATE"
+          ]
+        },
+        "frame": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "ready_us": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 140
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "frame",
+        "ready_us",
+        "explanation"
+      ]
+    }
+  },
+  "temperature": 0,
+  "seed": 314159,
+  "top_p": 1,
+  "top_k": 1,
+  "max_tokens": 340,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "stream": false,
+  "cache_prompt": false
+}

@@ -1,0 +1,6 @@
+{
+  "action": "CHECK_DATA",
+  "frame": 23,
+  "ready_us": 5341,
+  "explanation": "第23段读回不一致，按优先规则选用该段first帧（frame 23，ready_us 5341）复核数据一致性，建议先排查该段读回异常。"
+}

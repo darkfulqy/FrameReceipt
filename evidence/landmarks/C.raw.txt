@@ -1,0 +1,6 @@
+{
+  "action": "CHECK_START",
+  "frame": 17,
+  "ready_us": 83783,
+  "explanation": "帧17刷盘返回超过期限且start_lag_us为78879大于预算40000，建议先检查调度。"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "REPEAT",
+  "frame": 17,
+  "ready_us": null,
+  "explanation": "检测到缺行段，优先按REPEAT处理，使用该段first帧（frame 17）作为回执证据，该段ready_us为null，建议先补齐缺失帧再复核帧率。"
+}
